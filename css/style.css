@@ -1799,6 +1799,10 @@ button {
         grid-template-columns: 1fr;
     }
 
+    .tech-sidebar {
+        position: static;
+    }
+
     .tech-stack-card {
         position: relative;
         top: 0;
@@ -2309,6 +2313,13 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: zoom-in;
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.thumbnail-preview-box:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(209, 59, 59, 0.25);
 }
 
 .thumbnail-canvas, .thumbnail-img {
@@ -2316,6 +2327,11 @@ button {
     height: 100%;
     object-fit: contain;
     background-color: #ffffff;
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.thumbnail-preview-box:hover .thumbnail-img {
+    transform: scale(1.05);
 }
 
 .thumb-btn {

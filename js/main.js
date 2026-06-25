@@ -406,6 +406,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Make thumbnail preview boxes clickable to trigger lightbox
+    document.querySelectorAll('.thumbnail-preview-box').forEach(box => {
+        box.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const btn = box.nextElementSibling;
+            if (btn && btn.classList.contains('view-media-btn')) {
+                btn.click();
+            }
+        });
+    });
+
     modalCloseBtn.addEventListener('click', closeLightbox);
     
     // Close on backdrop clicking
