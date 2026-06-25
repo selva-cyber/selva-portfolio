@@ -1,0 +1,5 @@
+assets/amax_promo.mp4 filter=lfs diff=lfs merge=lfs -text
+assets/line_follower.mp4 filter=lfs diff=lfs merge=lfs -text
+assets/japanese_forum/kpr_japan_expo/kje25_banner.pdf filter=lfs diff=lfs merge=lfs -text
+assets/japanese_forum/kpr_japan_expo/kje25_banner_preview.png filter=lfs diff=lfs merge=lfs -text
+assets/tech_lab/line_follower/Line[[:space:]]Follower.mp4 filter=lfs diff=lfs merge=lfs -text
