@@ -329,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /* --------------------------------------------------------------------------
        5. UNIFIED LIGHTBOX / MEDIA MODAL SYSTEM
        -------------------------------------------------------------------------- */
-    const openLightbox = (type, src, title, desc) => {
+    const openLightbox = (type, src, title, desc, muted = false) => {
         modalMediaContainer.innerHTML = ''; // Reset previous media
         modalMediaTitle.textContent = title;
         modalMediaDesc.textContent = desc;
@@ -345,6 +345,9 @@ document.addEventListener('DOMContentLoaded', () => {
             video.autoplay = true;
             video.controls = true;
             video.style.width = '100%';
+            if (muted) {
+                video.muted = true;
+            }
             modalMediaContainer.appendChild(video);
         } else if (type === 'pdf') {
             const iframe = document.createElement('iframe');
@@ -402,7 +405,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const src = btn.getAttribute('data-src');
             const title = btn.getAttribute('data-title');
             const desc = btn.getAttribute('data-desc');
-            openLightbox(type, src, title, desc);
+            const muted = btn.getAttribute('data-muted') === 'true';
+            openLightbox(type, src, title, desc, muted);
         });
     });
 
